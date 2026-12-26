@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script>document.documentElement.classList.add('js')</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MarcaAí — Agendamento e pedidos no WhatsApp, sem espera</title>
@@ -49,6 +50,32 @@
   .note { font-size: .92rem; color: #5a6e63; margin-top: 1rem; }
   footer { text-align: center; padding: 1.8rem 1.5rem; color: #5a6e63; font-size: .92rem; }
   footer a { color: #075E54; font-weight: 600; }
+
+  /* Scroll motion (previa 26/12): parallax leve no topo, linha que se desenha
+     nos passos e revelacoes suaves. So transform/opacity. */
+  html, body { overflow-x: clip; }
+  header { position: relative; overflow: hidden; isolation: isolate; }
+  header::before, header::after { content: ""; position: absolute; border-radius: 50%;
+    background: rgba(37,211,102,.14); z-index: -1; will-change: transform; }
+  header::before { width: 420px; height: 420px; top: -210px; right: -120px; }
+  header::after { width: 300px; height: 300px; bottom: -170px; left: -90px;
+    background: rgba(255,255,255,.08); }
+  header .brand, header p, header .btn { will-change: transform; }
+  .steps { position: relative; }
+  .linha-passos { position: absolute; left: 0; right: 0; top: 2.05rem; height: 4px;
+    pointer-events: none; }
+  .linha-passos svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .linha-passos .trilha { stroke: #dfe8e2; }
+  .linha-passos .tinta { stroke: #25D366; }
+  @media (max-width: 760px) { .linha-passos { display: none; } }
+  .js [data-reveal] { opacity: 0; transform: translate3d(0, 24px, 0);
+    transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+    transition-delay: calc(var(--i, 0) * 70ms); }
+  .js [data-reveal].is-in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+    header::before, header::after { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -110,8 +137,8 @@
           <li>Ao encerrar a sessão, lembrete, despedida e pesquisa de satisfação pelo WhatsApp</li>
           <li><strong>Prontuário no painel:</strong> ficha, anamnese e evoluções das sessões, com retorno acompanhado</li>
         </ul>
-        <p class="price">R$ 79<small>/mês</small></p>
-        <p>Preço de lançamento para profissional solo.</p>
+        <p class="price">R$ 100<small>/mês</small></p>
+        <p>Preço de lançamento para profissional solo, robô + sistema interno com painel.</p>
       </div>
       <div class="card">
         <h3>Marmitex / delivery</h3>
@@ -132,7 +159,7 @@
           <li>Qualificação do lead: compra ou aluguel, região, valor e quartos</li>
           <li>Catálogo com até 20 fotos por imóvel; o robô manda 4 no WhatsApp + link do restante</li>
           <li>Visita agendada na agenda real do corretor — e o lead pode consultar a visita marcada pelo WhatsApp</li>
-          <li>Fora da região atendida, indica imobiliária parceira no sistema fifty (50/50)</li>
+          <li>Lead distribuído aos corretores em rodízio ou direcionado pela recepção, com aviso ao corretor na hora</li>
           <li>Histórico do lead, pós-visita e alerta de lead parado para o corretor retomar</li>
           <li>Contrato ou arquivo enviado ao cliente direto na conversa do WhatsApp, registrado no histórico do lead</li>
         </ul>
@@ -141,9 +168,13 @@
       <div class="card">
         <h3>Adicionais e implantação</h3>
         <ul>
-          <li>Messenger oficial da Página do Facebook: <strong>+R$ 50/mês</strong></li>
+          <li>Transcrição de áudio: <strong>+R$ 29/mês</strong> — adicional opcional e negociável; o cliente manda áudio, o robô entende e confirma o texto</li>
+          <li>Instagram Direct oficial: <strong>+R$ 30/mês</strong> (opcional)</li>
+          <li>Messenger oficial da Página do Facebook: <strong>+R$ 50/mês</strong> (opcional)</li>
+          <li>Combo Instagram + Messenger: <strong>+R$ 50/mês</strong> (opcional)</li>
+          <li>CRM/funil imobiliário: <strong>+R$ 99/mês</strong> (opcional, só imobiliária) — com CRM, a imobiliária fica R$ 298 no 1º mês e R$ 499/mês depois</li>
           <li>Implantação única: <strong>R$ 197</strong> — configuração com os seus dados e teste acompanhado com você no piloto</li>
-          <li>Tarifas de mensagens da Meta à parte, por conta do estabelecimento</li>
+          <li>Tarifas de mensagens da Meta já embutidas na mensalidade, sem cobrança separada para o estabelecimento</li>
         </ul>
       </div>
     </div>
@@ -232,5 +263,66 @@
 <footer>
   <p>MarcaAí · Guarujá/SP · <a href="mailto:contato@marcaaibot.com.br">contato@marcaaibot.com.br</a> · <a href="https://erciliomiranda-maker.github.io/site-portifolio/privacidade.html">Política de privacidade</a></p>
 </footer>
+
+<script>
+(function () {
+  var reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Revelacoes: secoes, cartoes e passos entram suaves, uma vez so.
+  var alvos = document.querySelectorAll('main section > h2, main .card, main .step, main .cta');
+  alvos.forEach(function (el, i) {
+    el.setAttribute('data-reveal', '');
+    el.style.setProperty('--i', String(i % 4));
+  });
+  if (reduzido || !('IntersectionObserver' in window)) {
+    alvos.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    alvos.forEach(function (el) { io.observe(el); });
+    setTimeout(function () { alvos.forEach(function (el) { el.classList.add('is-in'); }); }, 4000);
+  }
+  if (reduzido) return;
+  // Linha que se desenha ligando os passos do "Como funciona".
+  var passos = document.querySelector('main .steps');
+  var tinta = null;
+  if (passos) {
+    var caixa = document.createElement('div');
+    caixa.className = 'linha-passos';
+    caixa.setAttribute('aria-hidden', 'true');
+    caixa.innerHTML = '<svg viewBox="0 0 100 4" preserveAspectRatio="none">' +
+      '<line class="trilha" x1="2" y1="2" x2="98" y2="2" stroke-width="4" stroke-linecap="round"/>' +
+      '<line class="tinta" x1="2" y1="2" x2="98" y2="2" stroke-width="4" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg>';
+    passos.appendChild(caixa);
+    tinta = caixa.querySelector('.tinta');
+  }
+  var topo = document.querySelector('header');
+  var marca = topo.querySelector('.brand');
+  var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
+  var ultimo = -1;
+  function quadro() {
+    var y = window.scrollY;
+    if (Math.abs(y - ultimo) > 0.5) {
+      ultimo = y;
+      // Parallax leve: marca sobe mais devagar que a pagina.
+      var pTopo = clamp(y / Math.max(1, topo.offsetHeight));
+      marca.style.transform = 'translate3d(0,' + (pTopo * 34) + 'px,0)';
+      marca.style.opacity = String(1 - pTopo * 0.25);
+      if (tinta) {
+        var r = passos.getBoundingClientRect();
+        var vh = window.innerHeight;
+        var p = clamp((vh * 0.85 - r.top) / Math.max(1, r.height + vh * 0.35));
+        tinta.style.strokeDashoffset = String(1 - p);
+      }
+    }
+    requestAnimationFrame(quadro);
+  }
+  requestAnimationFrame(quadro);
+})();
+</script>
 </body>
 </html>
