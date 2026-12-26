@@ -76,6 +76,84 @@
     .js [data-reveal] { opacity: 1; transform: none; transition: none; }
     header::before, header::after { display: none; }
   }
+
+  /* Apresentacao animada (previa 26/12): robo atende no WhatsApp e o
+     agendamento cai no painel. So transform/opacity, sem midia externa. */
+  .demo-palco { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    gap: 1rem; margin-top: 1.2rem; }
+  .demo-fone { background: #ece5dd; border: 1px solid #dfe8e2; border-radius: 22px;
+    overflow: hidden; box-shadow: 0 8px 24px rgba(7,94,84,.14); max-width: 360px;
+    width: 100%; justify-self: end; }
+  .demo-fone-topo { background: #075E54; color: #fff; padding: .7rem 1rem;
+    font-weight: 700; display: flex; align-items: center; gap: .55rem; }
+  .demo-fone-topo .ponto { width: .65rem; height: .65rem; border-radius: 50%;
+    background: #25D366; flex: none; }
+  .demo-fone-topo small { display: block; font-weight: 400; opacity: .85; font-size: .78rem; }
+  .demo-chat { padding: 1rem .9rem 1.1rem; display: flex; flex-direction: column; gap: .55rem;
+    min-height: 19.5rem; }
+  .demo-balao { max-width: 86%; padding: .55rem .8rem; border-radius: 12px;
+    font-size: .95rem; line-height: 1.45; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .demo-cliente { background: #dcf8c6; align-self: flex-end; border-bottom-right-radius: 3px; }
+  .demo-robo { background: #fff; align-self: flex-start; border-bottom-left-radius: 3px; }
+  .demo-botoes { align-self: flex-start; display: flex; flex-wrap: wrap; gap: .45rem; max-width: 96%; }
+  .demo-botao { background: #fff; color: #128C7E; border: 1px solid #bfe3d8;
+    border-radius: 999px; padding: .42rem .85rem; font-size: .9rem; font-weight: 700;
+    box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .demo-botao.escolhido { background: #25D366; color: #06351f; border-color: #25D366; }
+  .demo-seta { font-size: 2rem; color: #128C7E; font-weight: 800; }
+  .demo-painel { background: #fff; border: 1px solid #dfe8e2; border-radius: 16px;
+    overflow: hidden; box-shadow: 0 8px 24px rgba(7,94,84,.12); max-width: 420px;
+    width: 100%; justify-self: start; }
+  .demo-painel-topo { background: #075E54; color: #fff; padding: .7rem 1rem; font-weight: 800; }
+  .demo-painel-topo span { color: #25D366; }
+  .demo-agenda { padding: 1rem; display: flex; flex-direction: column; gap: .55rem; }
+  .demo-agenda h3 { color: #075E54; font-size: 1rem; }
+  .demo-linha { display: flex; align-items: center; gap: .7rem; border: 1px solid #e3ece6;
+    border-radius: 10px; padding: .55rem .8rem; font-size: .93rem; }
+  .demo-linha .hora { font-weight: 800; color: #075E54; flex: none; }
+  .demo-linha.ocupado { color: #8a9a90; }
+  .demo-linha.novo { border: 2px solid #25D366; background: #eafff1; font-weight: 700; }
+  .demo-selo { margin-left: auto; background: #25D366; color: #06351f; font-size: .75rem;
+    font-weight: 800; border-radius: 999px; padding: .12rem .6rem; flex: none; }
+  .demo-legenda { text-align: center; color: #5a6e63; font-size: .92rem; margin-top: 1rem; }
+  .demo-a1 { animation: demoA1 16s ease-in-out infinite; }
+  .demo-a2 { animation: demoA2 16s ease-in-out infinite; }
+  .demo-a3 { animation: demoA3 16s ease-in-out infinite; }
+  .demo-a4 { animation: demoA4 16s ease-in-out infinite; }
+  .demo-a5 { animation: demoA5 16s ease-in-out infinite; }
+  .demo-seta { animation: demoSeta 16s ease-in-out infinite; }
+  .demo-selo { animation: demoSelo 16s ease-in-out infinite; }
+  .demo-pausado .demo-a1, .demo-pausado .demo-a2, .demo-pausado .demo-a3,
+  .demo-pausado .demo-a4, .demo-pausado .demo-a5, .demo-pausado .demo-seta,
+  .demo-pausado .demo-selo { animation-play-state: paused; }
+  @keyframes demoA1 { 0%,4% { opacity: 0; transform: translate3d(0,12px,0); }
+    10%,92% { opacity: 1; transform: none; } 97%,100% { opacity: 0; transform: translate3d(0,-8px,0); } }
+  @keyframes demoA2 { 0%,16% { opacity: 0; transform: translate3d(0,12px,0); }
+    22%,92% { opacity: 1; transform: none; } 97%,100% { opacity: 0; transform: translate3d(0,-8px,0); } }
+  @keyframes demoA3 { 0%,34% { opacity: 0; transform: translate3d(0,12px,0); }
+    40%,92% { opacity: 1; transform: none; } 97%,100% { opacity: 0; transform: translate3d(0,-8px,0); } }
+  @keyframes demoA4 { 0%,50% { opacity: 0; transform: translate3d(0,12px,0); }
+    56%,92% { opacity: 1; transform: none; } 97%,100% { opacity: 0; transform: translate3d(0,-8px,0); } }
+  @keyframes demoA5 { 0%,62% { opacity: 0; transform: translate3d(0,-16px,0) scale(.96); }
+    68%,92% { opacity: 1; transform: none; } 97%,100% { opacity: 0; transform: translate3d(0,-8px,0); } }
+  @keyframes demoSeta { 0%,56% { opacity: .25; transform: translate3d(0,0,0); }
+    64% { opacity: 1; transform: translate3d(6px,0,0); }
+    72%,92% { opacity: .55; transform: none; } 97%,100% { opacity: .25; } }
+  @keyframes demoSelo { 0%,66% { transform: scale(1); } 70% { transform: scale(1.35); }
+    74%,100% { transform: scale(1); } }
+  @media (max-width: 760px) {
+    .demo-palco { grid-template-columns: 1fr; justify-items: center; }
+    .demo-fone, .demo-painel { justify-self: center; }
+    .demo-seta { transform: rotate(90deg); animation-name: demoSetaCel; }
+    @keyframes demoSetaCel { 0%,56% { opacity: .25; transform: rotate(90deg); }
+      64% { opacity: 1; transform: rotate(90deg) translate3d(6px,0,0); }
+      72%,92% { opacity: .55; transform: rotate(90deg); } 97%,100% { opacity: .25; transform: rotate(90deg); } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .demo-a1, .demo-a2, .demo-a3, .demo-a4, .demo-a5, .demo-seta, .demo-selo {
+      animation: none; opacity: 1; transform: none; }
+    @media (max-width: 760px) { .demo-seta { transform: rotate(90deg); } }
+  }
 </style>
 </head>
 <body>
@@ -99,6 +177,40 @@
       <div class="step"><span class="n">4</span><h3>Confirma e lembra</h3><p>Confirma na hora, avisa o estabelecimento e lembra antes, com local e hora.</p></div>
     </div>
     <p class="note">As opções da conversa vêm em botões e listas tocáveis (digitar continua valendo para quem preferir). Remarcar, cancelar e consultar também é pelo WhatsApp — a entrega do marmitex ou a visita marcada na imobiliária, por exemplo. Quando o cliente pede uma pessoa, ou o assunto sai do roteiro, o atendimento humano é chamado. Ao encerrar ou finalizar, o robô lembra do combinado, se despede no tom do seu negócio e pede a satisfação do cliente — em todos os segmentos.</p>
+  </section>
+
+
+  <section>
+    <h2>Veja o agendamento acontecendo</h2>
+    <figure class="demo" role="img" aria-label="Exemplo animado: a cliente pede um horário no WhatsApp, o robô oferece botões com os horários livres, ela toca em sexta às 10 horas, o robô confirma e o agendamento aparece na hora na agenda do painel MarcaAí.">
+      <div class="demo-palco" aria-hidden="true">
+        <div class="demo-fone">
+          <div class="demo-fone-topo"><span class="ponto"></span><span>Seu negócio<small>online agora</small></span></div>
+          <div class="demo-chat">
+            <p class="demo-balao demo-cliente demo-a1">Oi! Quero agendar um horário 🙏</p>
+            <p class="demo-balao demo-robo demo-a2">Olá! 😊 Tenho estes horários livres. Qual fica melhor pra você?</p>
+            <div class="demo-botoes demo-a2">
+              <span class="demo-botao">Quinta, 14h</span>
+              <span class="demo-botao escolhido">Sexta, 10h</span>
+              <span class="demo-botao">Sábado, 9h</span>
+            </div>
+            <p class="demo-balao demo-cliente demo-a3">Sexta, às 10h 👍</p>
+            <p class="demo-balao demo-robo demo-a4">Pronto! ✅ Sexta, às 10h, agendado. Te lembro antes do horário 😉</p>
+          </div>
+        </div>
+        <div class="demo-seta" aria-hidden="true">➜</div>
+        <div class="demo-painel">
+          <div class="demo-painel-topo">Marca<span>Aí</span> · Painel</div>
+          <div class="demo-agenda">
+            <h3>Agenda de sexta</h3>
+            <div class="demo-linha ocupado"><span class="hora">09:00</span> Horário ocupado</div>
+            <div class="demo-linha novo demo-a5"><span class="hora">10:00</span> Novo agendamento<span class="demo-selo">NOVO</span></div>
+            <div class="demo-linha"><span class="hora">11:00</span> Livre</div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="demo-legenda">Exemplo ilustrativo: o cliente agenda no WhatsApp tocando nos botões — e o horário aparece na hora na agenda do painel, sem ninguém digitar nada.</figcaption>
+    </figure>
   </section>
 
   <section>
@@ -322,6 +434,21 @@
     requestAnimationFrame(quadro);
   }
   requestAnimationFrame(quadro);
+})();
+</script>
+
+<script>
+(function () {
+  // A apresentacao so roda quando esta na tela; fora dela, pausa.
+  var demo = document.querySelector('.demo');
+  if (!demo || !('IntersectionObserver' in window)) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  demo.classList.add('demo-pausado');
+  new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      demo.classList.toggle('demo-pausado', !e.isIntersecting);
+    });
+  }, { threshold: 0.15 }).observe(demo);
 })();
 </script>
 </body>
